@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title> Amazing Science Facts</title>
+</head>
+
+
+<body>
+    <center>
+        <h1> the slogan is: Did you know? </h1>
+    </center>
+
+    <details>
+        <summary> About the project </summary>
+        <p> this small website generates random fun facts </p>
+
+    </details>
+
+    <details>
+        <summary> Why is this intersting? </summary>
+        <p> Science facts help us to understand the world, how it formed and how it even works try it and you will enjoy </p>
+    </details>
+
+
+    <img src="download.jpeg" alt=" Fun fact image" width="500" height="500">
+
+    <p> <kbd> Click the button to view your random fun fact </kbd> </p>
+
+    <button onclick="generatefact()">View fun fact </button>
+    <p id="fact"></p>
+
+
+    <p><mark> Science is really amazing </mark></p>
+
+    <progress id="myProgress" value="0" max="100"></progress>
+
+    <meter id="myMeter" value="0" min="0" max="1"></meter>
+
+    <script>
+        function generatefact() {
+            let facts = [
+                "A cloud weighs around a million tonnes. ",
+                "Sharks exsist before trees",
+                "A thunderstorm called Hector the Convector arrives everyday at 3pm.",
+                "The Moon is gradually drifting away from Earth.",
+                "There's enough DNA in your body to stretch from the sun to Pluto and back.",
+                "Mars isn’t actually round.",
+                "Some jellyfish are biologically immortal.",
+                "Tradigrades can servive in space.",
+                "your body has enough iron to make a small nail.",
+                "Water might not be wet."
+            ];
+
+
+            let random = Math.floor ( Math.random()   *   facts.length);
+
+            document.getElementById( "fact" ).innerText  = facts[random];
+            document.getElementById("myProgress").value  +=    10;
+
+
+            if (document.getElementById("myProgress").value   >   100) 
+            {
+                document.getElementById("myProgress").value   =   0
+
+            }
+            document.getElementById("myMeter").value += 0.1;
+
+            if (document.getElementById("myMeter").value   >   1) 
+            {
+                document.getElementById("myMeter").value   =   0;
+            }
+
+        }
+    </script>
+</body>
+
+</html>
